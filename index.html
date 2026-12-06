@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Amita Weds Anoop — Wedding Invitation | 4 February 2027</title>
-<meta name="description" content="Amita weds Anoop — Thursday, 4 February 2027 at Brahma Marriage Lawn, Barabanki. Sangeet, Haldi, Mehendi and Wedding celebrations." />
+<title>Amita Weds Anoop — Wedding Invitation</title>
+<meta name="description" content="Amita weds Anoop at Brahma Marriage Lawn, Barabanki. Sangeet, Haldi, Mehendi and Wedding celebrations." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
@@ -424,7 +424,6 @@
       <p class="hero-names-hi">अमिता एवं अनूप</p>
       <p class="hero-tag" data-hi="हमारी शादी हो रही है!">We're Getting Married!</p>
       <p class="hero-journey">Two hearts, one beautiful journey 💍<br><span class="hi">दो दिल, एक सुंदर यात्रा</span></p>
-      <div><span class="hero-date-pill" data-hi="✦ गुरुवार, 4 फ़रवरी 2027 ✦">✦ &nbsp;Thursday, 4 February 2027&nbsp; ✦</span></div>
       <p class="hero-venue">Brahma Marriage Lawn, Barabanki, Uttar Pradesh<br><span class="hi">ब्रह्मा मैरिज लॉन, बाराबंकी, उत्तर प्रदेश</span></p>
     </div>
     <a class="scroll-cue" href="#countdown" aria-label="Scroll to countdown">⌄</a>
@@ -438,13 +437,13 @@
       <p class="title-hi">विवाह की उलटी गिनती</p>
       <div class="divider" aria-hidden="true">◆</div>
       <p class="lead">The celebration begins soon — until Amita &amp; Anoop say forever.<span class="hi">उत्सव शीघ्र आरंभ होने वाला है — अमिता और अनूप के साथ-साथ के वादे तक।</span></p>
-      <div class="count-grid" role="timer" aria-label="Countdown to 4 February 2027">
+      <div class="count-grid" role="timer" aria-label="Countdown to the wedding day">
         <div class="count-box"><div class="count-num" id="cd-days">—</div><div class="count-lab">Days<span class="hi">दिन</span></div></div>
         <div class="count-box"><div class="count-num" id="cd-hours">—</div><div class="count-lab">Hours<span class="hi">घंटे</span></div></div>
         <div class="count-box"><div class="count-num" id="cd-mins">—</div><div class="count-lab">Minutes<span class="hi">मिनट</span></div></div>
         <div class="count-box"><div class="count-num" id="cd-secs">—</div><div class="count-lab">Seconds<span class="hi">सेकंड</span></div></div>
       </div>
-      <p class="count-note" id="countNote">Until Thursday, 4 February 2027 • <span class="hi">गुरुवार, 4 फ़रवरी 2027 तक</span></p>
+      <p class="count-note" id="countNote">Until the big day • <span class="hi">बड़े दिन तक</span></p>
     </div>
   </section>
 
@@ -710,6 +709,12 @@
   var ctx=canvas.getContext('2d');
   var status=document.getElementById('scratchStatus');
   var drawing=false, revealed=false, lastCheck=0;
+  /* The wedding date stays out of the tab title until the scratch card
+     is scratched — only then does the title gain "4 February 2027". */
+  function updateTitle(){
+    var base=(LANG==='hi'?'अमिता संग अनूप — विवाह निमंत्रण':'Amita Weds Anoop — Wedding Invitation');
+    document.title=revealed?base+(LANG==='hi'?' | 4 फ़रवरी 2027':' | 4 February 2027'):base;
+  }
   function paintFoil(){
     var rect=card.getBoundingClientRect();
     var ratio=window.devicePixelRatio||1;
@@ -729,6 +734,7 @@
     ctx.fillText(LANG==='hi'?'विशेष तिथि देखें':'Reveal the special date', rect.width/2, rect.height/2+16);
     ctx.globalCompositeOperation='destination-out';
     revealed=false; canvas.classList.remove('done');
+    updateTitle();
     status.innerHTML=(LANG==='hi'?'✨ खुरचकर देखें…':'✨ Scratch the foil to reveal…');
   }
   function scratchAt(cx,cy){
@@ -746,6 +752,7 @@
       var sampled=Math.ceil(total/step);
       if(clear/sampled>0.38){
         revealed=true; canvas.classList.add('done');
+        updateTitle();
         status.textContent=(LANG==='hi'?'💍 तिथि प्रकट हुई — 4 फ़रवरी 2027। बाराबंकी में मिलते हैं!':'💍 Revealed — 4 February 2027. See you in Barabanki!');
         burstPetals(14);
       } else if(clear>0){
@@ -860,7 +867,7 @@
     document.body.classList.toggle('lang-hi', lang==='hi');
     document.body.classList.toggle('lang-en', lang!=='hi');
     document.documentElement.lang=(lang==='hi'?'hi':'en');
-    document.title=(lang==='hi'?'अमिता संग अनूप — विवाह निमंत्रण | 4 फ़रवरी 2027':'Amita Weds Anoop — Wedding Invitation | 4 February 2027');
+    updateTitle();
     langEnBtn.classList.toggle('active', lang!=='hi'); langEnBtn.setAttribute('aria-pressed', lang!=='hi'?'true':'false');
     langHiBtn.classList.toggle('active', lang==='hi'); langHiBtn.setAttribute('aria-pressed', lang==='hi'?'true':'false');
     langPairs.forEach(function(pr){
