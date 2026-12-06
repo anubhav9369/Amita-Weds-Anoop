@@ -260,37 +260,30 @@
   .scratch-status{margin-top:14px;min-height:22px;font-size:14.5px;color:var(--ink-soft)}
   .scratch-reset{margin-top:6px;background:transparent;border:1px solid var(--gold);color:var(--rose);border-radius:999px;padding:10px 18px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:44px}
 
-  /* CELEBRATIONS */
-  .celebrations{background:linear-gradient(180deg,transparent, var(--blush-soft), transparent)}
-  .events{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:880px;margin:30px auto 0}
-  @media(max-width:680px){.events{grid-template-columns:1fr}.count-grid{gap:8px}}
-  .event{background:var(--card);border:1px solid var(--line);padding:28px 22px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(138,59,82,.07)}
-  .event::before{content:"";position:absolute;top:0;left:0;right:0;height:64px;opacity:.55;pointer-events:none}
-  .event.ev-sangeet::before{background:radial-gradient(circle at 18% 0%, #f6c6d3 0 34px, transparent 35px),radial-gradient(circle at 82% 0%, #f3aebb 0 26px, transparent 27px),linear-gradient(180deg,#fbeaec,transparent)}
-  .event.ev-haldi::before{background:radial-gradient(circle at 18% 0%, #fbe9a8 0 34px, transparent 35px),radial-gradient(circle at 82% 0%, #f7d774 0 26px, transparent 27px),linear-gradient(180deg,#fdf3cf,transparent)}
-  .event.ev-mehendi::before{background:radial-gradient(circle at 18% 0%, #cfe3b8 0 34px, transparent 35px),radial-gradient(circle at 82% 0%, #aecb92 0 26px, transparent 27px),linear-gradient(180deg,#eef4e0,transparent)}
-  .event.ev-wedding::before{background:radial-gradient(circle at 18% 0%, #f3d9a4 0 34px, transparent 35px),radial-gradient(circle at 82% 0%, #eec987 0 26px, transparent 27px),linear-gradient(180deg,#fbf0d3,transparent)}
-  .event.featured{grid-column:1/-1;background:linear-gradient(135deg,#fdf8ee,#f7ead0 55%,#fdf8ee);border-color:var(--gold)}
+  /* THE WEDDING JOURNEY — winding mehndi-footprint trail */
+  .journey-sec{background:linear-gradient(180deg,transparent, var(--blush-soft), transparent)}
+  @media(max-width:680px){.count-grid{gap:8px}}
+  .journey{max-width:620px;margin:4px auto 0;display:flex;flex-direction:column;padding:0 4px}
+  .j-trail{position:relative;height:118px;flex:0 0 auto}
+  .j-foot{position:absolute;width:21px;height:34px;pointer-events:none;opacity:.95}
+  .j-foot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(138,59,82,.28))}
+  .j-card{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:0 22px 24px;text-align:center;position:relative;box-shadow:0 12px 30px rgba(138,59,82,.09);width:min(78%,470px)}
+  .j-card.side-l{align-self:flex-start}
+  .j-card.side-r{align-self:flex-end}
+  .j-card .medallion{margin:-46px auto 10px}
+  .j-card.j-wedding{background:linear-gradient(135deg,#fdf8ee,#f7ead0 55%,#fdf8ee)}
+  .j-end{text-align:center;margin-top:0;line-height:0}
   .medallion{width:96px;height:96px;margin:2px auto 16px;position:relative;display:grid;place-items:center;z-index:1}
   .medallion .ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--gold);animation:spin 16s linear infinite}
   .medallion .ring2{position:absolute;inset:9px;border-radius:50%;border:1px solid var(--line);background:var(--gold-pale)}
-  .medallion .icon{position:relative;z-index:2;font-size:38px;line-height:1}
-  .float-note{animation:floaty 2.8s ease-in-out infinite;display:inline-block}
-  .float-note.d2{animation-delay:.5s}
-  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(5deg)}}
-  .sun-spin{animation:spin 12s linear infinite;display:inline-block}
-  .henna-sway{animation:sway 3.4s ease-in-out infinite;display:inline-block}
-  @keyframes sway{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.07)}}
-  .ring-pulse{animation:ringPulse 2s ease-in-out infinite;display:inline-block}
-  @keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-  .event h3{font-family:'Cinzel',serif;font-size:22px;margin:0;color:var(--rose);letter-spacing:.03em;position:relative;z-index:1}
-  .event h3 .hi{font-size:20px;color:var(--rose-soft)}
+  .medallion .icon{position:relative;z-index:2;line-height:0}
+  .medallion .icon svg{width:57px;height:57px;display:block}
+  .j-card h3{font-family:'Cinzel',serif;font-size:22px;margin:0;color:var(--rose);letter-spacing:.03em;position:relative;z-index:1}
+  .j-card h3 .hi{font-size:20px;color:var(--rose-soft)}
   .event-date{font-family:'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;color:var(--gold);font-weight:700;margin:9px 0 2px}
   .event-date-hi{font-family:'Tiro Devanagari Hindi',serif;font-size:15px;color:var(--ink-soft);margin:0 0 8px}
   .event-desc{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:var(--ink-soft);margin:0}
   .event-desc .hi{display:block;font-size:18px}
-  .event-venue{display:block;margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:11px}
-  .event-venue .hi{display:block;font-size:14px}
 
   /* VENUE */
   .venue-card{max-width:880px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
@@ -477,60 +470,67 @@
     </div>
   </section>
 
-  <!-- ================= 6. CELEBRATIONS ================= -->
-  <section class="celebrations" id="celebrations">
+  <!-- ================= 6. THE WEDDING JOURNEY ================= -->
+  <section class="journey-sec" id="celebrations">
     <div class="wrap reveal">
-      <p class="eyebrow">Festivities &nbsp;•&nbsp; <span class="hi">उत्सव</span></p>
-      <h2 class="title">Wedding Celebrations</h2>
-      <p class="title-hi">विवाह उत्सव</p>
+      <p class="eyebrow">Step by Step &nbsp;•&nbsp; <span class="hi">कदम-दर-कदम</span></p>
+      <h2 class="title">The Wedding Journey</h2>
+      <p class="title-hi">विवाह यात्रा</p>
       <div class="divider" aria-hidden="true">◆</div>
-      <p class="lead">Three days of music, colour and blessings, ending with the wedding ceremony on Thursday, 4 February 2027.<span class="hi">तीन दिन — संगीत, रंग और आशीर्वाद, और अंत में गुरुवार, 4 फ़रवरी 2027 को शुभ विवाह।</span></p>
+      <p class="lead">Follow the footsteps from the first function to the big day.<span class="hi">पहले समारोह से बड़े दिन तक कदमों का अनुसरण करें।</span></p>
 
-      <div class="events">
-        <article class="event ev-sangeet">
-          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><span class="float-note">🎵</span><span class="float-note d2">🎶</span></span></div>
+      <div class="journey">
+        <div class="j-trail" data-from="0.50" data-to="0.39" aria-hidden="true"></div>
+
+        <article class="j-card side-l">
+          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11.5" cy="15" rx="3.1" ry="2.4" fill="#8a3b52" transform="rotate(-18 11.5 15)"/><path d="M14.5 14.5V5" stroke="#8a3b52" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M52 7v12.5" stroke="#b98a2f" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="48.4" cy="20.5" rx="3.7" ry="2.8" fill="#b98a2f" transform="rotate(-18 48.4 20.5)"/><path d="M52 7c2.6.5 4.2 2 4.7 4.5" fill="none" stroke="#b98a2f" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(13 31 36)"><path d="M20.5 17 C18 27 17.2 40 18 51 L44 51 C44.8 40 44 27 41.5 17 Z" fill="#9c5a24"/><ellipse cx="31" cy="17" rx="10.5" ry="3.4" fill="#f3e2c7" stroke="#b98a2f" stroke-width="1.4"/><ellipse cx="31" cy="51" rx="13" ry="3.8" fill="#f3e2c7" stroke="#b98a2f" stroke-width="1.4"/><path d="M21.5 23 L31 30.5 L40.5 23 M21.8 32 L31 39.5 L40.2 32 M22.2 41 L31 48 L39.8 41" fill="none" stroke="#f7ead0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="22" cy="58" r="2.7" fill="#e67e22"/><circle cx="22" cy="58" r="1.2" fill="#f7d774"/><circle cx="31" cy="59.5" r="2.7" fill="#e67e22"/><circle cx="31" cy="59.5" r="1.2" fill="#f7d774"/><circle cx="40" cy="58" r="2.7" fill="#e67e22"/><circle cx="40" cy="58" r="1.2" fill="#f7d774"/></svg></span></div>
           <h3>Sangeet <span class="hi">• संगीत</span></h3>
           <p class="event-date">Tuesday • 2 February 2027</p>
           <p class="event-date-hi">मंगलवार, 2 फ़रवरी 2027</p>
-          <p class="event-desc">An evening of music and dance ✨<span class="hi">संगीत और नृत्य की एक शाम</span></p>
-          <span class="event-venue">📍 Near Chandra Shekhar School, Azad Nagar, Barabanki<span class="hi">चंद्रशेखर स्कूल के पास, आज़ाद नगर, बाराबंकी</span></span>
+          <p class="event-desc">An evening of music and dance<span class="hi">संगीत और नृत्य की एक शाम</span></p>
         </article>
 
-        <article class="event ev-haldi">
-          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><span class="sun-spin">🌼</span></span></div>
+        <div class="j-trail" data-from="0.39" data-to="0.61" aria-hidden="true"></div>
+
+        <article class="j-card side-r">
+          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 27 C24.5 16.5 28 13 32 13 C36 13 39.5 16.5 43 27 Z" fill="#f2b705"/><circle cx="28" cy="21" r="1.4" fill="#d9930d"/><circle cx="34" cy="18" r="1.4" fill="#d9930d"/><circle cx="32" cy="23.5" r="1.4" fill="#d9930d"/><path d="M12 28 H52 C52 40.5 43.5 49 32 49 C20.5 49 12 40.5 12 28 Z" fill="#b98a2f"/><ellipse cx="32" cy="28" rx="20" ry="3.6" fill="#e3c878"/><ellipse cx="32" cy="28" rx="15" ry="2.4" fill="#8a6420"/><path d="M25 52 H39 L41 56.5 H23 Z" fill="#9a741f"/><g><circle cx="10" cy="47" r="2.5" fill="#e67e22"/><circle cx="5.8" cy="50.5" r="2.5" fill="#e67e22"/><circle cx="14.2" cy="50.5" r="2.5" fill="#e67e22"/><circle cx="10" cy="50.5" r="2" fill="#f1c40f"/></g><g><circle cx="54" cy="47" r="2.5" fill="#e67e22"/><circle cx="49.8" cy="50.5" r="2.5" fill="#e67e22"/><circle cx="58.2" cy="50.5" r="2.5" fill="#e67e22"/><circle cx="54" cy="50.5" r="2" fill="#f1c40f"/></g><path d="M50 36 C55 33 58 28 58 23 C53 23 48 27 47 32 Z" fill="#5d7d3a"/></svg></span></div>
           <h3>Haldi <span class="hi">• हल्दी</span></h3>
           <p class="event-date">Wednesday • 3 February 2027</p>
           <p class="event-date-hi">बुधवार, 3 फ़रवरी 2027</p>
-          <p class="event-desc">A morning of turmeric and blessings 🌼<span class="hi">हल्दी और आशीर्वाद की सुबह</span></p>
-          <span class="event-venue">📍 Near Chandra Shekhar School, Azad Nagar, Barabanki<span class="hi">चंद्रशेखर स्कूल के पास, आज़ाद नगर, बाराबंकी</span></span>
+          <p class="event-desc">A morning of turmeric and blessings<span class="hi">हल्दी और आशीर्वाद की सुबह</span></p>
         </article>
 
-        <article class="event ev-mehendi">
-          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><span class="henna-sway">🌿</span></span></div>
+        <div class="j-trail" data-from="0.61" data-to="0.39" aria-hidden="true"></div>
+
+        <article class="j-card side-l">
+          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 7 C25 14.5 27.5 25 22.5 33.5 C17.8 41.5 7.8 41.8 4.8 34.8 C2.2 28.6 7.6 21.8 12.6 24.2 C16.4 26 15.8 31.2 12.2 31.6" fill="#7c4a1e"/><circle cx="14" cy="35.5" r="1.5" fill="#e3c878"/><circle cx="18.5" cy="30" r="1.5" fill="#e3c878"/><circle cx="19" cy="22" r="1.5" fill="#e3c878"/><circle cx="15" cy="15" r="1.5" fill="#e3c878"/><g transform="rotate(9 43 30)"><path d="M35 8 C42 6.5 48.5 9 50 11 L40.5 45 C39.8 49.5 34.8 49.5 34 45 L29.5 13.5 C29.2 10.5 31.5 8.8 35 8 Z" fill="#8a3b52"/><path d="M30.2 17.5 L49 14.5 M32 26 L46.8 23.5 M33.8 34.5 L44.5 32.5" stroke="#e3c878" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="53" r="1.7" fill="#7c4a1e"/><circle cx="41.5" cy="56.5" r="1.4" fill="#7c4a1e"/><circle cx="33" cy="57" r="1.2" fill="#7c4a1e"/></g><circle cx="52" cy="52" r="1.6" fill="#a4133c"/><circle cx="56" cy="47" r="1.3" fill="#a4133c"/><circle cx="49" cy="57" r="1.2" fill="#a4133c"/></svg></span></div>
           <h3>Mehendi <span class="hi">• मेहंदी</span></h3>
           <p class="event-date">Wednesday • 3 February 2027</p>
           <p class="event-date-hi">बुधवार, 3 फ़रवरी 2027</p>
-          <p class="event-desc">Henna, colour and celebration 🌿<span class="hi">मेहंदी, रंग और उत्सव</span></p>
-          <span class="event-venue">📍 Near Chandra Shekhar School, Azad Nagar, Barabanki<span class="hi">चंद्रशेखर स्कूल के पास, आज़ाद नगर, बाराबंकी</span></span>
+          <p class="event-desc">Henna, colour and celebration<span class="hi">मेहंदी, रंग और उत्सव</span></p>
         </article>
 
-        <article class="event ev-wedding">
-          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><span class="ring-pulse">💍</span></span></div>
+        <div class="j-trail" data-from="0.39" data-to="0.61" aria-hidden="true"></div>
+
+        <article class="j-card side-r j-wedding">
+          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 15 C13 9.5 21 13.5 32 10.5 C43 13.5 51 9.5 59 15 L59 19.5 C51 14.5 43 18.5 32 15.5 C21 18.5 13 14.5 5 19.5 Z" fill="#8a3b52"/><circle cx="11" cy="20" r="2.1" fill="#a4133c"/><circle cx="21" cy="18.4" r="2.1" fill="#a4133c"/><circle cx="32" cy="17.6" r="2.1" fill="#a4133c"/><circle cx="43" cy="18.4" r="2.1" fill="#a4133c"/><circle cx="53" cy="20" r="2.1" fill="#a4133c"/><rect x="9.5" y="20" width="4.4" height="31" fill="#b98a2f"/><rect x="50.1" y="20" width="4.4" height="31" fill="#b98a2f"/><rect x="8" y="18.6" width="7.4" height="3" fill="#8a6420"/><rect x="48.6" y="18.6" width="7.4" height="3" fill="#8a6420"/><circle cx="15" cy="25.5" r="2.5" fill="#e67e22"/><circle cx="21" cy="29.5" r="2.5" fill="#f1c40f"/><circle cx="27" cy="31.8" r="2.5" fill="#e67e22"/><circle cx="32" cy="32.6" r="2.5" fill="#f1c40f"/><circle cx="37" cy="31.8" r="2.5" fill="#e67e22"/><circle cx="43" cy="29.5" r="2.5" fill="#f1c40f"/><circle cx="49" cy="25.5" r="2.5" fill="#e67e22"/><path d="M27.5 36 C29 33.5 30.5 32.6 32 32.6 C33.5 32.6 35 33.5 36.5 36 L34.8 38.6 C33.8 37.4 30.2 37.4 29.2 38.6 Z" fill="#5d7d3a"/><circle cx="32" cy="41.5" r="3.6" fill="#6d4c2f"/><path d="M25.5 50 C25.5 44.5 28.5 42.6 32 42.6 C35.5 42.6 38.5 44.5 38.5 50 C38.5 54 35.6 56.2 32 56.2 C28.4 56.2 25.5 54 25.5 50 Z" fill="#b98a2f"/><path d="M27 47.5 C29 46 35 46 37 47.5" fill="none" stroke="#e3c878" stroke-width="1.6"/><rect x="6" y="57" width="52" height="2.6" rx="1.3" fill="#b98a2f"/><path d="M17 51.5 C18.6 49.8 19.4 48.4 19.4 47 C19.4 49.4 20.2 50.6 20.2 51.5 C20.2 53.4 15.4 53.4 15.4 51.5 C15.4 50.6 16.2 49.4 17 51.5 Z" fill="#e67e22" transform="translate(-1.8 1)"/><path d="M13.5 53.5 H22 L21 56 H14.5 Z" fill="#a44a24"/><path d="M45 51.5 C46.6 49.8 47.4 48.4 47.4 47 C47.4 49.4 48.2 50.6 48.2 51.5 C48.2 53.4 43.4 53.4 43.4 51.5 C43.4 50.6 44.2 49.4 45 51.5 Z" fill="#e67e22" transform="translate(-1.8 1)"/><path d="M41.5 53.5 H50 L49 56 H42.5 Z" fill="#a44a24"/></svg></span></div>
           <h3>The Wedding <span class="hi">• शुभ विवाह</span></h3>
           <p class="event-date">Thursday • 4 February 2027</p>
           <p class="event-date-hi">गुरुवार, 4 फ़रवरी 2027</p>
-          <p class="event-desc">The auspicious wedding ceremony ❤️<span class="hi">शुभ विवाह समारोह</span></p>
-          <span class="event-venue">📍 Brahma Marriage Lawn, Barabanki<span class="hi">ब्रह्मा मैरिज लॉन, बाराबंकी</span></span>
         </article>
 
-        <article class="event featured">
-          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon">🪔</span></div>
-          <h3>Save the Date <span class="hi">• तिथि याद रखें</span></h3>
-          <p class="event-date">2 — 4 February 2027</p>
-          <p class="event-date-hi">2 — 4 फ़रवरी 2027</p>
-          <p class="event-desc">Sangeet, Haldi, Mehendi and the Wedding — three days, one beautiful celebration in Barabanki.<span class="hi">संगीत, हल्दी, मेहंदी और विवाह — बाराबंकी में तीन दिनों का एक सुंदर उत्सव।</span></p>
-          <span class="event-venue">Your presence is the greatest gift<span class="hi">आपकी उपस्थिति ही सबसे बड़ा उपहार है</span></span>
+        <div class="j-trail" data-from="0.61" data-to="0.39" aria-hidden="true"></div>
+
+        <article class="j-card side-l">
+          <div class="medallion" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="14" fill="#f7d774" opacity=".35"/><path d="M32 7 C36.2 13.2 38.4 17.4 38.4 21.8 C38.4 26.8 35.5 29.8 32 29.8 C28.5 29.8 25.6 26.8 25.6 21.8 C25.6 17.4 27.8 13.2 32 7 Z" fill="#e67e22"/><path d="M32 15.5 C34.1 18.6 35.2 20.8 35.2 23.2 C35.2 26 33.8 27.6 32 27.6 C30.2 27.6 28.8 26 28.8 23.2 C28.8 20.8 29.9 18.6 32 15.5 Z" fill="#f7d774"/><rect x="30.9" y="29.5" width="2.2" height="4" rx="1" fill="#6d2a40"/><path d="M13 34.5 H51 C51 44 43 51.5 32 51.5 C21 51.5 13 44 13 34.5 Z" fill="#a44a24"/><ellipse cx="32" cy="34.5" rx="19" ry="3.4" fill="#c96f3a"/><ellipse cx="32" cy="34.5" rx="13.5" ry="2.2" fill="#7c3517"/><path d="M23.5 53.5 H40.5 L42.5 57.5 H21.5 Z" fill="#8a3b1e"/><ellipse cx="9" cy="55" rx="3.4" ry="1.8" fill="#e8a2b4" transform="rotate(-24 9 55)"/><ellipse cx="55" cy="55" rx="3.4" ry="1.8" fill="#e8a2b4" transform="rotate(24 55 55)"/><ellipse cx="16" cy="59.5" rx="3" ry="1.6" fill="#e75480" transform="rotate(-12 16 59.5)"/><ellipse cx="48" cy="59.5" rx="3" ry="1.6" fill="#e75480" transform="rotate(12 48 59.5)"/></svg></span></div>
+          <h3>Vidaai <span class="hi">• विदाई</span></h3>
+          <p class="event-date">Thursday • 4 February 2027</p>
+          <p class="event-date-hi">गुरुवार, 4 फ़रवरी 2027</p>
+          <p class="event-desc">After the wedding<span class="hi">विवाह के बाद</span></p>
         </article>
+
+        <div class="j-trail" data-from="0.39" data-to="0.50" aria-hidden="true"></div>
+        <div class="j-end" aria-hidden="true"><svg viewBox="0 0 32 30" width="30" height="28"><path d="M16 27.5 C7 20.5 3 15.8 3 10.3 C3 5.9 6.4 2.8 10.2 2.8 C12.8 2.8 15 4.4 16 6.6 C17 4.4 19.2 2.8 21.8 2.8 C25.6 2.8 29 5.9 29 10.3 C29 15.8 25 20.5 16 27.5 Z" fill="#a4133c" stroke="#b98a2f" stroke-width="1.2"/></svg></div>
       </div>
     </div>
   </section>
@@ -762,6 +762,57 @@
   window.addEventListener('resize', function(){ if(!revealed) paintFoil(); });
   setTimeout(paintFoil, 60);
   openBtn.addEventListener('click', function(){ setTimeout(paintFoil, 2200); });
+
+  /* ---------- WEDDING JOURNEY: mehndi footprint trail ----------
+     Red female footprints with henna (mehndi) detailing are laid along
+     a smooth S-curve inside each .j-trail, alternating left and right
+     feet, winding from one event card down to the next. */
+  function footSVG(mirror){
+    var dots=[[44,47.5],[51.5,51],[52.5,59],[47.5,66],[40.5,66],[36.5,59],[37,51]];
+    var g='<g transform="'+(mirror?'translate(80,0) scale(-1,1)':'')+'">';
+    g+='<path d="M34 32 C50 26 66 34 70 48 C74 62 68 76 64 88 C60 100 62 112 54 120 C46 128 30 128 24 119 C18 110 21 97 21 85 C21 72 17 60 20 47 C22 39 26 34 34 32 Z" fill="#a4133c"/>';
+    g+='<ellipse cx="30" cy="15" rx="9" ry="11" fill="#a4133c"/>';
+    g+='<ellipse cx="47" cy="9" rx="6" ry="8" fill="#a4133c"/>';
+    g+='<ellipse cx="59" cy="12" rx="5.4" ry="7" fill="#a4133c"/>';
+    g+='<ellipse cx="68" cy="18" rx="4.6" ry="6" fill="#a4133c"/>';
+    g+='<ellipse cx="74" cy="26" rx="3.8" ry="5" fill="#a4133c"/>';
+    g+='<circle cx="30" cy="15" r="1.7" fill="#f7ead0"/><circle cx="47" cy="9" r="1.4" fill="#f7ead0"/><circle cx="59" cy="12" r="1.3" fill="#f7ead0"/><circle cx="68" cy="18" r="1.1" fill="#f7ead0"/><circle cx="74" cy="26" r="1" fill="#f7ead0"/>';
+    g+='<circle cx="44" cy="57" r="3.1" fill="#f7ead0"/>';
+    for(var k=0;k<dots.length;k++){ g+='<circle cx="'+dots[k][0]+'" cy="'+dots[k][1]+'" r="2" fill="#f7ead0"/>'; }
+    g+='<circle cx="43" cy="77" r="1.8" fill="#f7ead0"/><circle cx="42" cy="90" r="1.8" fill="#f7ead0"/><circle cx="41" cy="103" r="1.8" fill="#f7ead0"/>';
+    g+='<circle cx="39" cy="116" r="2.2" fill="#f7ead0"/><circle cx="33" cy="113" r="1.2" fill="#f7ead0"/><circle cx="45" cy="113" r="1.2" fill="#f7ead0"/><circle cx="33" cy="120" r="1.2" fill="#f7ead0"/><circle cx="45" cy="120" r="1.2" fill="#f7ead0"/>';
+    g+='</g>';
+    return '<svg viewBox="0 0 80 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+g+'</svg>';
+  }
+  document.querySelectorAll('.j-trail').forEach(function(trail){
+    function layTrail(){
+      trail.innerHTML='';
+      var W=trail.clientWidth, H=trail.clientHeight;
+      if(!W || !H) return;
+      var x0=parseFloat(trail.getAttribute('data-from'))*W;
+      var x1=parseFloat(trail.getAttribute('data-to'))*W;
+      var steps=7;
+      for(var i=0;i<steps;i++){
+        var t=i/(steps-1);
+        var s=t*t*(3-2*t);
+        var x=x0+(x1-x0)*s, y=t*H;
+        var dxdt=(x1-x0)*6*t*(1-t);
+        var theta=Math.atan2(H, dxdt)*180/Math.PI;
+        var rad=theta*Math.PI/180;
+        var side=(i%2===0)?1:-1;
+        var ox=-Math.sin(rad)*side*7, oy=Math.cos(rad)*side*7;
+        var d=document.createElement('div');
+        d.className='j-foot';
+        d.innerHTML=footSVG(i%2===1);
+        d.style.left=(x+ox)+'px';
+        d.style.top=(y+oy)+'px';
+        d.style.transform='translate(-50%,-50%) rotate('+(theta+90)+'deg)';
+        trail.appendChild(d);
+      }
+    }
+    layTrail();
+    window.addEventListener('resize', layTrail);
+  });
 
   /* ---------- LANGUAGE SWITCH: EN (default) / Hindi — whole page ----------
      Paired English/Hindi spans (.hi) swap in place; standalone Hindi lines
