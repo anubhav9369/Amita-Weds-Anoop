@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <style>
   button, [role="button"], a { min-height: 2.25rem; }
   *{box-sizing:border-box}
@@ -364,7 +365,7 @@
   .video-close{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold-bright);background:rgba(71,8,18,.85);color:#fff6dd;font-size:18px;cursor:pointer}
 
   @media print{
-    .gate-overlay,.music-btn,.theme-bg,.lyric-bar,#formats,.video-modal,.scroll-cue,.hook-actions{display:none !important}
+    .gate-overlay,.music-btn,.theme-bg,.lyric-bar,#formats,.video-modal,.scroll-cue,.hook-actions,.yt-holder{display:none !important}
     body{background:#fff}
     section{padding:28px 0}
   }
@@ -388,6 +389,13 @@
   .music-btn.playing .eq{display:flex}
   .music-btn:active{transform:scale(.95)}
 
+  /* Original song player (YouTube) — small, on-theme, bottom-left above lyric pill */
+  .yt-holder{position:fixed;left:16px;bottom:86px;z-index:930;width:200px;aspect-ratio:16/9;border:1.5px solid var(--gold-bright);border-radius:10px;overflow:hidden;box-shadow:0 12px 28px rgba(71,8,18,.35);background:#000;display:none}
+  .yt-holder.show{display:block}
+  .yt-holder iframe{width:100%;height:100%;border:0;display:block}
+  @media(max-width:600px){.yt-holder{width:168px;bottom:82px}}
+  .video-dl-link{display:none;margin:10px auto 0;max-width:420px;text-align:center;background:linear-gradient(180deg,#ecd28a,#b98a2f);color:#470812;border:1px solid #fff0bd;border-radius:999px;padding:13px 20px;font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;text-decoration:none;min-height:48px;align-items:center;justify-content:center}
+  .video-dl-link.show{display:flex}
   .reveal{opacity:1;transform:none}
   .reveal.visible{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
@@ -413,7 +421,7 @@
     <p class="gate-sub">Two hearts, one beautiful journey</p>
     <p class="gate-date">Thursday • 4 February 2027 • Barabanki</p>
     <button class="open-btn" id="openGateBtn" type="button">✦ &nbsp;Open the Gates&nbsp; ✦</button>
-    <p class="gate-hint">Tap to open the palace gates — the “Aaj Sajeya” celebration begins 🎵</p>
+    <p class="gate-hint">Tap to open the palace gates — the original “Aaj Sajeya” song starts playing 🎵</p>
     <div class="diya-row" aria-hidden="true"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   </div>
 </div>
@@ -453,11 +461,11 @@
         <p class="hook-line2">“Akhiyaan cho digde haanju khushiyaan de,<br>Teri ban jaana aaj toh saajna ve”</p>
         <p class="hook-meaning">“Today the whole city is dressed in celebration, today we are blessed — tears of happiness fall, and from today, I am yours.” The perfect words for Anoop &amp; Amita's big day.</p>
         <div class="hook-actions">
-          <button class="hook-btn gold" id="hookPlayBtn" type="button">▶ &nbsp;Play the Hook with Music</button>
-          <a class="hook-btn ghost" href="https://www.youtube.com/watch?v=AZAmA8kclYE" target="_blank" rel="noopener">🎧 &nbsp;Hear the Original Song</a>
+          <button class="hook-btn gold" id="hookPlayBtn" type="button">▶ &nbsp;Play the Original Song</button>
+          <button class="hook-btn ghost" id="hookPauseBtn" type="button">⏸ &nbsp;Pause Song</button>
         </div>
-        <p class="hook-status" id="hookStatus" aria-live="polite"></p>
-        <p class="hook-credit">Hook line from “Aaj Sajeya” — sung, composed &amp; written by Goldie Sohel (Saregama). The music on this page is a gentle instrumental rendition played live in your browser; tap above to hear the original recording.</p>
+        <p class="hook-status" id="hookStatus" aria-live="polite">Tap “Play the Original Song” — the real “Aaj Sajeya” recording plays here on this page (small player, bottom-left). Use the round button at bottom-right to pause / resume anytime.</p>
+        <p class="hook-credit">“Aaj Sajeya” — sung, composed &amp; written by Goldie Sohel (Saregama). The original recording plays on this page via YouTube. Song © its respective owners; played here for personal invitation use.</p>
       </div>
     </div>
   </section>
@@ -580,7 +588,7 @@
       <p class="eyebrow">Take It With You</p>
       <h2 class="title">One Invitation, Three Formats</h2>
       <div class="divider" aria-hidden="true">◆</div>
-      <p class="lead">Enjoy this invitation as an interactive website, save it as a PDF card, or watch it as a video invitation — all three are made right here, on this page.</p>
+      <p class="lead">Enjoy this invitation as an interactive website, save the complete PDF invitation, or download the video invitation — all three are made right here, on this page.</p>
       <div class="formats-grid">
         <article class="format-card">
           <div class="format-icon" aria-hidden="true">🌐</div>
@@ -590,18 +598,19 @@
         </article>
         <article class="format-card">
           <div class="format-icon" aria-hidden="true">📄</div>
-          <h3>PDF Card</h3>
-          <p>A printable invitation card with the names, all four celebrations, the venue and the Aaj Sajeya hook line.</p>
-          <button class="format-btn" id="pdfBtn" type="button">⬇ &nbsp;Download PDF Invitation</button>
+          <h3>Complete PDF</h3>
+          <p>The full invitation as a printable PDF — cover, Aaj Sajeya hook, all celebrations with details, venue and the Verma Family closing. No scratch card or website-only extras.</p>
+          <button class="format-btn" id="pdfBtn" type="button">⬇ &nbsp;Download Complete PDF</button>
         </article>
         <article class="format-card">
           <div class="format-icon" aria-hidden="true">🎬</div>
           <h3>Video Invitation</h3>
-          <p>A short cinematic video invitation with the hook line, names, celebrations and venue — with the wedding music.</p>
-          <button class="format-btn" id="videoPlayBtn" type="button">▶ &nbsp;Play Video Invitation</button>
-          <button class="format-btn alt" id="videoDlBtn" type="button">⬇ &nbsp;Download Video (WebM)</button>
+          <p>Watch the cinematic slideshow with the original song playing, then download the video file to share on WhatsApp.</p>
+          <button class="format-btn" id="videoPlayBtn" type="button">▶ &nbsp;Play Video + Song</button>
+          <button class="format-btn alt" id="videoDlBtn" type="button">⬇ &nbsp;Download Video</button>
+          <a class="video-dl-link" id="videoDlLink" href="#" download="Amita-Weds-Anoop-Video-Invitation.webm">⬇ &nbsp;Tap Here to Save Your Video</a>
         </article>
-        <p class="format-status" id="formatStatus" aria-live="polite"></p>
+        <p class="format-status" id="formatStatus" aria-live="polite">How to download the video: tap “Download Video” above, wait while it is created on this page (about 20 seconds, keep the page open), then tap the gold “Save Your Video” button that appears — the file goes to your Downloads folder, ready to share on WhatsApp.</p>
       </div>
     </div>
   </section>
@@ -618,6 +627,11 @@
     <p class="footer-date">4 • February • 2027 — Barabanki</p>
   </footer>
 </main>
+
+<!-- Original song player (YouTube) -->
+<div class="yt-holder" id="ytHolder" aria-label="Aaj Sajeya — original song player"><div id="ytPlayer"></div></div>
+<!-- Optional local song file: if assets/aaj-sajeya-hook.mp3 is added, it is used for the video download soundtrack -->
+<audio id="songFile" preload="none" src="assets/aaj-sajeya-hook.mp3" style="display:none"></audio>
 
 <!-- Floating hook-line lyric while music plays -->
 <div class="lyric-bar" id="lyricBar" aria-hidden="true"><small>🎵 Aaj Sajeya</small><span id="lyricText">Aaj sajeya ae ve saara shehar…</span></div>
@@ -672,110 +686,49 @@
       })(j);
     }
   }
-  /* ---------- Indian wedding music (Web Audio) ----------
-     A gentle sitar-style plucked melody in Raag Yaman over a
-     tanpura drone with soft tabla-like beats. Starts on the
-     gate-opening tap (browsers require a user gesture). */
+  /* ---------- ORIGINAL SONG: "AAJ SAJEYA" (YouTube) ----------
+     The earlier browser-generated instrumental is REMOVED.
+     The site now plays the original recording via the official
+     YouTube player (Goldie Sohel / Saregama, video AZAmA8kclYE).
+     Playback starts on the gate-opening tap (user gesture). */
   var musicBtn=document.getElementById('musicBtn');
-  var actx=null, masterGain=null, musicOn=false, schedTimer=null;
-  var beat=0, nextTime=0;
-  var BEAT_LEN=0.46; /* seconds per beat */
-  var SA=293.66; /* D4 */
-  function freq(semi){ return SA*Math.pow(2, semi/12); }
-  /* Melody: [semitone offset from Sa, beats] — Raag Yaman (tivra Ma = 6) */
-  var MELODY=[
-    [-1,1],[2,1],[4,1],[6,1],[7,2],[6,1],[4,1],
-    [2,1],[4,1],[2,1],[0,3],[null,1],
-    [-1,1],[2,1],[4,1],[6,1],[9,2],[7,1],[9,1],
-    [12,2],[11,1],[9,1],[7,1],[9,1],[11,1],[12,1],[12,3],[null,1],
-    [11,1],[9,1],[7,1],[6,1],[4,2],[2,1],[4,1],
-    [6,1],[4,1],[2,1],[-1,1],[0,4],[null,2]
-  ];
-  var MELODY_BEATS=0; MELODY.forEach(function(n){ MELODY_BEATS+=n[1]; });
-  var TANPURA=[7,0,0,12]; /* Pa, Sa, Sa, Sa' — one pluck per beat, cycling */
-  function pluck(f, t, vol, dur){
-    var o1=actx.createOscillator(), o2=actx.createOscillator(), g=actx.createGain();
-    o1.type='triangle'; o1.frequency.value=f;
-    o2.type='sine'; o2.frequency.value=f*2;
-    var g2=actx.createGain(); g2.gain.value=0.35;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
-    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(masterGain);
-    o1.start(t); o2.start(t); o1.stop(t+dur+0.05); o2.stop(t+dur+0.05);
-  }
-  function tablaThump(t, vol){
-    var o=actx.createOscillator(), g=actx.createGain();
-    o.type='sine';
-    o.frequency.setValueAtTime(150, t);
-    o.frequency.exponentialRampToValueAtTime(70, t+0.16);
-    g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t+0.2);
-    o.connect(g); g.connect(masterGain);
-    o.start(t); o.stop(t+0.25);
-  }
-  function tablaTick(t, vol){
-    var len=actx.sampleRate*0.05;
-    var buf=actx.createBuffer(1, len, actx.sampleRate);
-    var d=buf.getChannelData(0);
-    for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-i/len); }
-    var src=actx.createBufferSource(); src.buffer=buf;
-    var f=actx.createBiquadFilter(); f.type='highpass'; f.frequency.value=3500;
-    var g=actx.createGain(); g.gain.value=vol;
-    src.connect(f); f.connect(g); g.connect(masterGain);
-    src.start(t);
-  }
-  function melodyNoteAt(b){
-    var acc=0;
-    for(var i=0;i<MELODY.length;i++){
-      if(b>=acc && b<acc+MELODY[i][1]) return (b===acc)?MELODY[i]:null;
-      acc+=MELODY[i][1];
-    }
-    return null;
-  }
-  function schedule(){
-    while(nextTime < actx.currentTime + 0.35){
-      var b=beat % MELODY_BEATS;
-      var n=melodyNoteAt(b);
-      if(n && n[0]!==null) pluck(freq(n[0]), nextTime, 0.20, Math.min(2.2, n[1]*BEAT_LEN+0.9));
-      pluck(freq(TANPURA[beat % 4]-12), nextTime, 0.055, 1.6);
-      if(beat % 4 === 0) tablaThump(nextTime, 0.16);
-      if(beat % 4 === 2) tablaThump(nextTime, 0.10);
-      if(beat % 2 === 1) tablaTick(nextTime, 0.05);
-      beat++; nextTime+=BEAT_LEN;
-    }
-  }
+  var ytHolder=document.getElementById('ytHolder');
+  var ytPlayer=null, ytReady=false, ytWantPlay=false, musicOn=false;
+  var YT_VIDEO_ID='AZAmA8kclYE';
   function setMusicUI(){
     musicBtn.classList.toggle('playing', musicOn);
     musicBtn.setAttribute('aria-pressed', musicOn?'true':'false');
-    musicBtn.setAttribute('aria-label', musicOn?'Turn wedding music off':'Turn wedding music on');
+    musicBtn.setAttribute('aria-label', musicOn?'Pause Aaj Sajeya song':'Play Aaj Sajeya song');
+    if(ytHolder) ytHolder.classList.toggle('show', !!ytPlayer);
   }
-  function startMusic(){
-    try{
-      if(!actx){
-        var AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC) return;
-        actx=new AC();
-        masterGain=actx.createGain();
-        masterGain.gain.value=0.9;
-        var comp=actx.createDynamicsCompressor();
-        masterGain.connect(comp); comp.connect(actx.destination);
-      }
-      if(actx.state==='suspended') actx.resume();
-      if(musicOn) return;
-      musicOn=true;
-      beat=0; nextTime=actx.currentTime+0.08;
-      schedule();
-      schedTimer=setInterval(schedule, 120);
-      setMusicUI();
-    }catch(e){}
+  function ytPlay(){
+    ytWantPlay=true;
+    if(ytReady && ytPlayer && ytPlayer.playVideo){ try{ ytPlayer.playVideo(); }catch(e){} }
   }
-  function stopMusic(){
-    musicOn=false;
-    if(schedTimer){ clearInterval(schedTimer); schedTimer=null; }
-    if(actx) actx.suspend();
+  function ytPause(){
+    ytWantPlay=false; musicOn=false;
+    if(ytReady && ytPlayer && ytPlayer.pauseVideo){ try{ ytPlayer.pauseVideo(); }catch(e){} }
     setMusicUI();
   }
+  window.onYouTubeIframeAPIReady=function(){
+    try{
+      ytPlayer=new YT.Player('ytPlayer',{
+        videoId:YT_VIDEO_ID,
+        playerVars:{autoplay:0, controls:1, rel:0, modestbranding:1, playsinline:1, loop:1, playlist:YT_VIDEO_ID},
+        events:{
+          onReady:function(){ ytReady=true; setMusicUI(); if(ytWantPlay) ytPlay(); },
+          onStateChange:function(e){
+            if(e.data===YT.PlayerState.PLAYING){ musicOn=true; setMusicUI(); }
+            if(e.data===YT.PlayerState.PAUSED){ musicOn=false; setMusicUI(); }
+          }
+        }
+      });
+    }catch(e){}
+  };
+  /* If the API script already loaded before this handler was set */
+  if(window.YT && YT.Player){ window.onYouTubeIframeAPIReady(); }
+  function startMusic(){ ytPlay(); }
+  function stopMusic(){ ytPause(); }
   musicBtn.addEventListener('click', function(){ musicOn?stopMusic():startMusic(); });
 
   function openGates(){
@@ -901,14 +854,14 @@
   function runHook(){
     stopHook(); hookIdx=0;
     var status=document.getElementById('hookStatus');
-    status.textContent='🎵 Playing — sing along with the hook line…';
+    status.textContent='🎵 Playing the original “Aaj Sajeya” — sing along with the hook line…';
     hookTimer=setInterval(function(){
       hookSpans.forEach(function(s,i){ s.classList.toggle('lit', i<=hookIdx); });
       hookIdx++;
       if(hookIdx>=hookSpans.length){
         clearInterval(hookTimer); hookTimer=null;
         setTimeout(function(){ hookSpans.forEach(function(s){ s.classList.remove('lit'); }); },1600);
-        status.textContent='🎵 That is the hook of “Aaj Sajeya” — the wedding music keeps playing. Tap the gold button below-right anytime to pause it.';
+        status.textContent='🎵 That is the hook of “Aaj Sajeya” — the original song keeps playing in the small player (bottom-left). Tap the round button below-right anytime to pause it.';
       }
     }, 430);
   }
@@ -918,6 +871,10 @@
     musicBtn.classList.add('show');
     runHook();
     burstPetals(10);
+  });
+  document.getElementById('hookPauseBtn').addEventListener('click', function(){
+    stopMusic(); stopHook();
+    document.getElementById('hookStatus').textContent='⏸ Song paused. Tap “Play the Original Song” to resume.';
   });
   /* Lyric pill cycles the hook lines while music is on */
   var LYRIC_LINES=[
@@ -938,59 +895,179 @@
     }
   }, 4200);
 
-  /* ---------- FORMAT 2: PDF INVITATION (generated in the browser) ---------- */
+  /* ---------- FORMAT 2: COMPLETE PDF INVITATION (generated in the browser) ----------
+     Mirrors the website sections in the same maroon-gold theme:
+     Cover -> Aaj Sajeya hook -> Celebrations -> Venue -> Closing.
+     Website-only interactive items (gates, scratch card, countdown
+     timer, music/video players, map iframe) are intentionally NOT
+     included — everything else from the site is. */
   var formatStatus=document.getElementById('formatStatus');
   document.getElementById('pdfBtn').addEventListener('click', function(){
     try{
       if(!window.jspdf || !window.jspdf.jsPDF){ formatStatus.textContent='The PDF maker is still loading — please try again in a few seconds.'; return; }
-      formatStatus.textContent='Preparing your PDF invitation…';
+      formatStatus.textContent='Preparing your complete PDF invitation…';
       var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4'});
-      var W=210, cx=W/2;
-      doc.setFillColor(255,250,240); doc.rect(0,0,W,297,'F');
-      doc.setDrawColor(185,138,47); doc.setLineWidth(1.4); doc.rect(10,10,W-20,277);
-      doc.setLineWidth(0.5); doc.rect(13.5,13.5,W-27,270);
-      doc.setFillColor(109,15,29); doc.rect(10,10,W-20,30,'F');
-      doc.setTextColor(247,234,208); doc.setFont('times','bold'); doc.setFontSize(13);
+      var W=210, H=297, cx=W/2;
+      var MAROON=[109,15,29], DEEP=[71,8,18], GOLD=[185,138,47], GOLDL=[212,175,55], CREAM=[253,246,231], INK=[51,35,26], SOFT=[107,83,68], IVORY=[255,250,240];
+      function bgPattern(){
+        doc.setFillColor(IVORY[0],IVORY[1],IVORY[2]); doc.rect(0,0,W,H,'F');
+        /* faint gold paisley-dot lattice, theme-wise */
+        doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);
+        for(var x=14;x<W-8;x+=13){ for(var y=14;y<H-8;y+=13){
+          if(typeof doc.saveGraphicsState==='function' && typeof doc.setGState==='function'){ try{ doc.saveGraphicsState(); doc.setGState(new window.jspdf.GState({opacity:0.10})); doc.circle(x,y,0.7,'F'); doc.restoreGraphicsState(); }catch(e){ doc.circle(x,y,0.7,'F'); } }
+          else { doc.circle(x,y,0.7,'F'); }
+        }}
+        /* palace-arch frame */
+        doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.setLineWidth(1.3); doc.rect(9,9,W-18,H-18);
+        doc.setLineWidth(0.5); doc.rect(12.5,12.5,W-25,H-25);
+        doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.circle(16,16,1.6,'F'); doc.circle(W-16,16,1.6,'F'); doc.circle(16,H-16,1.6,'F'); doc.circle(W-16,H-16,1.6,'F');
+      }
+      function headerBand(label){
+        doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.rect(9,9,W-18,24,'F');
+        doc.setTextColor(247,234,208); doc.setFont('times','bold'); doc.setFontSize(12.5);
+        doc.text(label, cx, 20, {align:'center'});
+        doc.setFontSize(9.5); doc.setFont('times','italic'); doc.setTextColor(236,210,138);
+        doc.text('Anoop  &  Amita  •  4 February 2027  •  Barabanki', cx, 27.5, {align:'center'});
+      }
+      function footerBand(pageLabel){
+        doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(9.5);
+        doc.text(pageLabel, cx, H-15, {align:'center'});
+      }
+      function sectionTitle(y, txt){
+        doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]); doc.setFont('times','bold'); doc.setFontSize(10.5);
+        doc.text('—  F E S T I V I T I E S  —', cx, y-8, {align:'center'});
+        doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFontSize(19);
+        doc.text(txt, cx, y, {align:'center'});
+        doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.setLineWidth(0.6); doc.line(70,y+4,140,y+4);
+      }
+      /* ===== PAGE 1 — COVER (hero of the website) ===== */
+      bgPattern();
+      doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.rect(9,9,W-18,30,'F');
+      doc.setTextColor(247,234,208); doc.setFont('times','bold'); doc.setFontSize(14);
       doc.text('S H U B H   V I V A H', cx, 22, {align:'center'});
-      doc.setFontSize(10.5); doc.setFont('times','italic');
-      doc.text('Aaj Sajeya  •  Wedding Invitation', cx, 31, {align:'center'});
-      doc.setTextColor(109,15,29); doc.setFontSize(15); doc.setFont('times','normal');
-      doc.text('||  Shri Ganeshaya Namah  ||', cx, 56, {align:'center'});
-      doc.setTextColor(107,83,68); doc.setFontSize(12.5); doc.setFont('times','italic');
-      doc.text('With the divine blessings of our families, we joyfully invite you', cx, 68, {align:'center'});
-      doc.text('to celebrate the wedding of', cx, 75, {align:'center'});
-      doc.setTextColor(109,15,29); doc.setFont('times','bold'); doc.setFontSize(34);
-      doc.text('Anoop  &  Amita', cx, 94, {align:'center'});
-      doc.setTextColor(185,138,47); doc.setFontSize(12); doc.setFont('times','bold');
-      doc.text('T H U R S D A Y ,  4  F E B R U A R Y  2 0 2 7', cx, 106, {align:'center'});
-      doc.setDrawColor(185,138,47); doc.setLineWidth(0.6); doc.line(60,114,150,114);
-      doc.setTextColor(51,35,26); doc.setFont('times','bold'); doc.setFontSize(14);
-      doc.text('Wedding Celebrations', cx, 126, {align:'center'});
-      doc.setFont('times','normal'); doc.setFontSize(12.5); doc.setTextColor(107,83,68);
-      doc.text('Sangeet  —  Tuesday, 2 February 2027', cx, 136, {align:'center'});
-      doc.text('Haldi  —  Wednesday, 3 February 2027', cx, 144, {align:'center'});
-      doc.text('Mehendi  —  Wednesday, 3 February 2027', cx, 152, {align:'center'});
-      doc.text('The Wedding  —  Thursday, 4 February 2027', cx, 160, {align:'center'});
-      doc.setDrawColor(185,138,47); doc.line(60,168,150,168);
-      doc.setTextColor(109,15,29); doc.setFont('times','bold'); doc.setFontSize(14);
-      doc.text('Venue', cx, 180, {align:'center'});
-      doc.setFont('times','normal'); doc.setFontSize(12.5); doc.setTextColor(107,83,68);
-      doc.text('Brahma Marriage Lawn', cx, 189, {align:'center'});
-      doc.text('Barail Rd, Barail, Barabanki, Uttar Pradesh 225001', cx, 197, {align:'center'});
-      doc.setFillColor(109,15,29); doc.roundedRect(30,210,W-60,30,3,3,'F');
-      doc.setTextColor(247,234,208); doc.setFont('times','italic'); doc.setFontSize(12.5);
-      doc.text('"Aaj sajeya ae ve saara shehar,', cx, 221, {align:'center'});
-      doc.text('aaj ho gayi aa ve Rab di meher"', cx, 229, {align:'center'});
-      doc.setFontSize(9.5); doc.setTextColor(236,210,138);
-      doc.text('— Hook line from "Aaj Sajeya" by Goldie Sohel —', cx, 236, {align:'center'});
-      doc.setTextColor(107,83,68); doc.setFont('times','italic'); doc.setFontSize(12);
-      doc.text('Your presence and blessings will make our day even more special', cx, 254, {align:'center'});
-      doc.setTextColor(109,15,29); doc.setFont('times','bold'); doc.setFontSize(14);
-      doc.text('With love and regards,  Verma Family', cx, 266, {align:'center'});
-      doc.setTextColor(185,138,47); doc.setFontSize(11);
-      doc.text('Thank You for Coming', cx, 276, {align:'center'});
-      doc.save('Amita-Weds-Anoop-Invitation.pdf');
-      formatStatus.textContent='✅ Your PDF invitation has downloaded — check your downloads folder.';
+      doc.setFontSize(10.5); doc.setFont('times','italic'); doc.setTextColor(236,210,138);
+      doc.text('Wedding Invitation', cx, 31, {align:'center'});
+      /* marigold toran dots under band */
+      for(var mx=18; mx<W-14; mx+=7){ doc.setFillColor(243,156,18); doc.circle(mx,44,1.7,'F'); doc.setFillColor(230,126,34); doc.circle(mx,48.5,1.3,'F'); }
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFontSize(26);
+      doc.text('OM', cx, 64, {align:'center'});
+      doc.setFontSize(14.5); doc.setFont('times','normal');
+      doc.text('||  Shri Ganeshaya Namah  ||', cx, 74, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(12.5);
+      doc.text('With the divine blessings of our families, we joyfully invite you', cx, 88, {align:'center'});
+      doc.text('to celebrate the wedding of', cx, 95, {align:'center'});
+      doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.roundedRect(28,104,W-56,52,3,3,'F');
+      doc.setDrawColor(GOLDL[0],GOLDL[1],GOLDL[2]); doc.setLineWidth(0.7); doc.roundedRect(31,107,W-62,46,2.5,2.5);
+      doc.setTextColor(255,246,221); doc.setFont('times','bold'); doc.setFontSize(32);
+      doc.text('Anoop  &  Amita', cx, 126, {align:'center'});
+      doc.setTextColor(236,210,138); doc.setFontSize(11.5); doc.setFont('times','italic');
+      doc.text("We're Getting Married!", cx, 138, {align:'center'});
+      doc.setFontSize(11);
+      doc.text('Two hearts, one beautiful journey', cx, 147, {align:'center'});
+      doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]); doc.setFont('times','bold'); doc.setFontSize(13.5);
+      doc.text('T H U R S D A Y ,  4  F E B R U A R Y  2 0 2 7', cx, 170, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','normal'); doc.setFontSize(12);
+      doc.text('Brahma Marriage Lawn, Barabanki, Uttar Pradesh', cx, 179, {align:'center'});
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.line(60,190,150,190);
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(13);
+      doc.text('Celebrations at a Glance', cx, 202, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','normal'); doc.setFontSize(12);
+      doc.text('Sangeet — Tuesday, 2 February 2027', cx, 212, {align:'center'});
+      doc.text('Haldi — Wednesday, 3 February 2027', cx, 220, {align:'center'});
+      doc.text('Mehendi — Wednesday, 3 February 2027', cx, 228, {align:'center'});
+      doc.text('The Wedding — Thursday, 4 February 2027', cx, 236, {align:'center'});
+      doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]); doc.setFontSize(11);
+      doc.text('Full details inside  •  Aaj Sajeya  •  Venue & Directions', cx, 254, {align:'center'});
+      footerBand('Anoop & Amita — Wedding Invitation');
+      /* ===== PAGE 2 — AAJ SAJEYA + COUNTDOWN NOTE ===== */
+      doc.addPage(); bgPattern(); headerBand('O U R   W E D D I N G   S O N G');
+      sectionTitle(58, 'Aaj Sajeya');
+      doc.setFillColor(DEEP[0],DEEP[1],DEEP[2]); doc.roundedRect(22,72,W-44,58,3,3,'F');
+      doc.setDrawColor(GOLDL[0],GOLDL[1],GOLDL[2]); doc.setLineWidth(0.6); doc.roundedRect(25,75,W-50,52,2.5,2.5);
+      doc.setTextColor(236,210,138); doc.setFont('times','bold'); doc.setFontSize(10);
+      doc.text('T H E   H O O K   L I N E', cx, 86, {align:'center'});
+      doc.setTextColor(255,246,221); doc.setFont('times','italic'); doc.setFontSize(14.5);
+      doc.text('"Aaj sajeya ae ve saara shehar,', cx, 98, {align:'center'});
+      doc.text('aaj ho gayi aa ve Rab di meher"', cx, 106, {align:'center'});
+      doc.setFontSize(11.5); doc.setTextColor(243,220,192);
+      doc.text('"Akhiyaan cho digde haanju khushiyaan de,', cx, 116, {align:'center'});
+      doc.text('teri ban jaana aaj toh saajna ve"', cx, 123, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(11.5);
+      doc.text('"Today the whole city is dressed in celebration, today we are blessed —', cx, 142, {align:'center'});
+      doc.text('tears of happiness fall, and from today, I am yours."', cx, 149, {align:'center'});
+      doc.setFont('times','normal'); doc.setFontSize(10.5);
+      doc.text('Hook line from "Aaj Sajeya" — sung, composed & written by Goldie Sohel (Saregama).', cx, 158, {align:'center'});
+      doc.text('On the website, tap "Play the Original Song" to hear the recording.', cx, 165, {align:'center'});
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.line(60,178,150,178);
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(15);
+      doc.text('Counting Every Moment', cx, 192, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(12.5);
+      doc.text('The celebration begins soon — until Anoop & Amita say forever.', cx, 202, {align:'center'});
+      doc.text('Until Thursday, 4 February 2027', cx, 211, {align:'center'});
+      doc.setFillColor(CREAM[0],CREAM[1],CREAM[2]); doc.roundedRect(35,224,W-70,26,2,2,'F');
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.roundedRect(35,224,W-70,26,2,2);
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(12.5);
+      doc.text('Save the Date  •  2 — 4 February 2027  •  Barabanki', cx, 240, {align:'center'});
+      footerBand('Aaj Sajeya — the song of our celebration');
+      /* ===== PAGE 3 — WEDDING CELEBRATIONS (full, as on website) ===== */
+      doc.addPage(); bgPattern(); headerBand('F E S T I V I T I E S');
+      sectionTitle(58, 'Wedding Celebrations');
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(12);
+      doc.text('Three days of music, colour, henna and blessings — leading to the big day.', cx, 70, {align:'center'});
+      var evY=84;
+      function eventBlock(name, date, desc, tag, featured){
+        if(featured){ doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.roundedRect(24,evY,W-48,34,2.5,2.5,'F'); }
+        else { doc.setFillColor(255,255,255); doc.roundedRect(24,evY,W-48,34,2.5,2.5,'F'); doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.setLineWidth(0.5); doc.roundedRect(24,evY,W-48,34,2.5,2.5); doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]); doc.rect(24,evY,W-48,1.6,'F'); }
+        doc.setTextColor(featured?255:MAROON[0], featured?246:MAROON[1], featured?221:MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(15);
+        doc.text(name, cx, evY+10, {align:'center'});
+        doc.setTextColor(featured?236:GOLD[0], featured?210:GOLD[1], featured?138:GOLD[2]); doc.setFontSize(10.5);
+        doc.text(date.toUpperCase(), cx, evY+17.5, {align:'center'});
+        doc.setTextColor(featured?243:SOFT[0], featured?220:SOFT[1], featured?192:SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(11.5);
+        doc.text(desc, cx, evY+25, {align:'center'});
+        doc.setFont('times','normal'); doc.setFontSize(9.5);
+        doc.text(tag, cx, evY+31.5, {align:'center'});
+        evY+=42;
+      }
+      eventBlock('Sangeet','Tuesday • 2 February 2027','Glamorous outfits, music, dance and celebrations','An Evening of Music & Dance', false);
+      eventBlock('Haldi','Wednesday • 3 February 2027','Yellow outfits, floral jewellery and happy moments','A Morning of Sunshine & Blessings', false);
+      eventBlock('Mehendi','Wednesday • 3 February 2027','Green outfits, beautiful henna and mehendi decorations','Henna, Colour & Celebration', false);
+      eventBlock('The Wedding','Thursday • 4 February 2027','Anoop & Amita exchange vows and begin their forever,','Brahma Marriage Lawn, Barabanki', false);
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(11);
+      doc.text('surrounded by family and blessings.', cx, evY-6, {align:'center'}); evY+=6;
+      eventBlock('Save the Date','2 — 4 February 2027','Sangeet, Haldi, Mehendi and the Wedding — three days,','Your presence is the greatest gift', true);
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(11);
+      doc.text('one beautiful celebration in Barabanki.', cx, evY-6, {align:'center'});
+      footerBand('Sangeet • Haldi • Mehendi • The Wedding');
+      /* ===== PAGE 4 — VENUE + CLOSING (bottom lines as on website) ===== */
+      doc.addPage(); bgPattern(); headerBand('W H E R E   T O   R E A C H');
+      sectionTitle(58, 'Wedding Venue');
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(17);
+      doc.text('Brahma Marriage Lawn', cx, 76, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','normal'); doc.setFontSize(12.5);
+      doc.text('Barail Rd, Barail, Barabanki,', cx, 86, {align:'center'});
+      doc.text('Barel, Uttar Pradesh 225001', cx, 93, {align:'center'});
+      doc.setFontSize(11);
+      doc.text('Get Directions: https://maps.app.goo.gl/uUHXEbQr5JoL5CmA9', cx, 104, {align:'center'});
+      doc.text('(Open the website invitation for the live map and one-tap directions.)', cx, 111, {align:'center'});
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.line(60,124,150,124);
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(13);
+      doc.text('Your presence and blessings will make our day even more special', cx, 140, {align:'center'});
+      doc.setFillColor(CREAM[0],CREAM[1],CREAM[2]); doc.roundedRect(32,152,W-64,34,2,2,'F');
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]); doc.setLineWidth(0.9); doc.roundedRect(32,152,W-64,34,2,2);
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','italic'); doc.setFontSize(11.5);
+      doc.text('With love and regards,', cx, 164, {align:'center'});
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bold'); doc.setFontSize(16);
+      doc.text('Verma Family', cx, 176, {align:'center'});
+      doc.setFillColor(MAROON[0],MAROON[1],MAROON[2]); doc.roundedRect(45,198,W-90,16,8,8,'F');
+      doc.setTextColor(255,248,237); doc.setFont('times','bold'); doc.setFontSize(12.5);
+      doc.text('Thank You for Coming', cx, 208.5, {align:'center'});
+      doc.setTextColor(MAROON[0],MAROON[1],MAROON[2]); doc.setFont('times','bolditalic'); doc.setFontSize(16);
+      doc.text('Anoop & Amita', cx, 230, {align:'center'});
+      doc.setTextColor(SOFT[0],SOFT[1],SOFT[2]); doc.setFont('times','bold'); doc.setFontSize(10);
+      doc.text('4  •  F E B R U A R Y  •  2 0 2 7  —  B A R A B A N K I', cx, 239, {align:'center'});
+      footerBand('With love and regards, Verma Family');
+      doc.save('Amita-Weds-Anoop-Complete-Invitation.pdf');
+      formatStatus.textContent='✅ Your complete PDF invitation (4 pages) has downloaded — check your downloads folder.';
     }catch(e){
       formatStatus.textContent='Sorry, the PDF could not be made on this device. Please try again.';
     }
@@ -1035,7 +1112,16 @@
   document.getElementById('videoClose').addEventListener('click', closeVideo);
   videoModal.addEventListener('click', function(e){ if(e.target===videoModal) closeVideo(); });
 
-  /* Download: render the same scenes onto a canvas and record a WebM */
+  /* Download: render the scenes onto a canvas and record a WebM file.
+     HOW IT WORKS: tap Download -> the video is created on this page
+     (~20 sec, keep page open) -> a gold "Save Your Video" button
+     appears -> tap it and the .webm file saves to Downloads.
+     SOUNDTRACK: browsers cannot copy the YouTube song's audio into a
+     file. If a song file is present at assets/aaj-sajeya-hook.mp3 it
+     is mixed into the download automatically; otherwise the download
+     is the full video invitation (visuals) and the status line says
+     so honestly — the original song plays with the on-screen player
+     and on the website itself. */
   var VIDEO_SCENES=[
     {k:'|| SHRI GANESHAYA NAMAH ||', t:'Shubh Vivah', s:'With the divine blessings of our families'},
     {k:'AAJ SAJEYA', t:'Aaj sajeya ae ve saara shehar', s:'Aaj ho gayi aa ve Rab di meher'},
@@ -1048,8 +1134,13 @@
     var g=c.createRadialGradient(W/2,H/2,60,W/2,H/2,W*0.72);
     g.addColorStop(0,'#7d1424'); g.addColorStop(1,'#2b050a');
     c.fillStyle=g; c.fillRect(0,0,W,H);
+    /* themed paisley-dot pattern + arch frame, same as website/PDF */
+    c.fillStyle='rgba(212,175,55,0.13)';
+    for(var px=30;px<W-20;px+=26){ for(var py=30;py<H-20;py+=26){ c.beginPath(); c.arc(px,py,1.6,0,Math.PI*2); c.fill(); } }
     c.strokeStyle='#d4af37'; c.lineWidth=5; c.strokeRect(26,26,W-52,H-52);
     c.lineWidth=1.5; c.strokeRect(40,40,W-80,H-80);
+    c.fillStyle='#f39c12';
+    for(var mx2=60;mx2<W-50;mx2+=22){ c.beginPath(); c.arc(mx2,58,4,0,Math.PI*2); c.fill(); }
     c.globalAlpha=Math.max(0,Math.min(1,fade));
     c.textAlign='center';
     c.fillStyle='#ecd28a'; c.font='700 25px Cinzel, serif';
@@ -1070,34 +1161,47 @@
       if(!window.MediaRecorder){ formatStatus.textContent='Video download is not supported on this browser — you can still play the video invitation above.'; return; }
       if(!opened){ openGates(); }
       startMusic(); musicBtn.classList.add('show');
+      var dlLink=document.getElementById('videoDlLink');
+      dlLink.classList.remove('show');
       var cv=document.createElement('canvas'); cv.width=960; cv.height=540;
       var c=cv.getContext('2d');
       var stream=cv.captureStream(30);
-      /* add the wedding music to the video when audio is running */
+      /* Mix in the song file's audio if one has been added at assets/aaj-sajeya-hook.mp3 */
+      var songEl=document.getElementById('songFile');
+      var songCtx=null, songMixed=false;
       try{
-        if(actx && masterGain){
-          var dest=actx.createMediaStreamDestination();
-          masterGain.connect(dest);
-          dest.stream.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+        if(songEl && songEl.readyState>=2){
+          var AC2=window.AudioContext||window.webkitAudioContext;
+          if(AC2){
+            songCtx=new AC2();
+            var srcNode=songCtx.createMediaElementSource(songEl);
+            var dest2=songCtx.createMediaStreamDestination();
+            srcNode.connect(dest2); srcNode.connect(songCtx.destination);
+            dest2.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); songMixed=true; });
+          }
         }
-      }catch(e){}
+      }catch(e){ songMixed=false; }
       var mime='video/webm;codecs=vp9,opus';
       if(!MediaRecorder.isTypeSupported(mime)) mime='video/webm';
       var rec=new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:2500000});
       var chunks=[];
       rec.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
       rec.onstop=function(){
+        if(songEl){ try{ songEl.pause(); }catch(e){} }
+        if(songCtx){ try{ songCtx.close(); }catch(e){} }
         var blob=new Blob(chunks, {type:'video/webm'});
-        var a=document.createElement('a');
-        a.href=URL.createObjectURL(blob);
-        a.download='Amita-Weds-Anoop-Video-Invitation.webm';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        formatStatus.textContent='✅ Your video invitation has downloaded — check your downloads folder.';
+        var url=URL.createObjectURL(blob);
+        dlLink.href=url;
+        dlLink.classList.add('show');
+        formatStatus.textContent= songMixed
+          ? '✅ Your video (with the song) is ready — tap the gold “Save Your Video” button above to save it, then share it on WhatsApp.'
+          : '✅ Your video is ready — tap the gold “Save Your Video” button above to save it, then share it on WhatsApp. Note: the downloaded file carries the full video invitation; the original “Aaj Sajeya” song itself plays on the website / video player (a song file cannot be copied out of YouTube into a download — send the MP3 and it will be baked into the video file).';
+        dlLink.scrollIntoView({behavior:'smooth', block:'center'});
       };
       var perScene=3400, totalMs=perScene*VIDEO_SCENES.length, t0=Date.now();
-      formatStatus.textContent='🎬 Creating your video invitation — please keep this page open for about ' + Math.round(totalMs/1000) + ' seconds…';
+      formatStatus.textContent='🎬 Creating your video — please keep this page open for about ' + Math.round(totalMs/1000) + ' seconds. The original song is playing while it records…';
       rec.start(250);
+      if(songMixed && songEl){ try{ songEl.currentTime=0; songEl.play(); }catch(e){} }
       (function frame(){
         var el=Date.now()-t0;
         var idx=Math.min(VIDEO_SCENES.length-1, Math.floor(el/perScene));
